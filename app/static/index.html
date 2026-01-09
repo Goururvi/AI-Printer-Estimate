@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Print Estimator</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Print Estimator</h1>
+            <p class="subtitle">AI-powered print order intake and estimation</p>
+        </header>
+
+        <section class="api-key-section">
+            <label for="apiKey">API Key:</label>
+            <input type="password" id="apiKey" placeholder="Enter your API key">
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Dashboard</h2>
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalOrders">-</div>
+                    <div class="stat-label">Total Orders</div>
+                </div>
+                <div class="stat-card revenue">
+                    <div class="stat-value" id="totalRevenue">-</div>
+                    <div class="stat-label">Total Revenue</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avgOrderValue">-</div>
+                    <div class="stat-label">Avg Order Value</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="ordersToday">-</div>
+                    <div class="stat-label">Orders Today</div>
+                </div>
+            </div>
+            <div class="status-breakdown">
+                <div class="status-item pending">
+                    <span class="status-count" id="pendingCount">0</span>
+                    <span class="status-name">Pending</span>
+                </div>
+                <div class="status-item estimated">
+                    <span class="status-count" id="estimatedCount">0</span>
+                    <span class="status-name">Estimated</span>
+                </div>
+                <div class="status-item approved">
+                    <span class="status-count" id="approvedCount">0</span>
+                    <span class="status-name">Approved</span>
+                </div>
+                <div class="status-item rejected">
+                    <span class="status-count" id="rejectedCount">0</span>
+                    <span class="status-name">Rejected</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="order-form">
+            <h2>Submit New Order</h2>
+            <form id="orderForm">
+                <textarea
+                    id="orderInput"
+                    placeholder="Describe your print order... e.g., 'I need 500 copies of A4 flyers, full color, glossy paper with lamination. Rush delivery in 2 days.'"
+                    rows="4"
+                ></textarea>
+                <div class="form-row">
+                    <input type="email" id="customerEmail" placeholder="Customer email (optional)">
+                    <button type="submit" id="submitBtn">Get Estimate</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="resultSection" class="result-section hidden">
+            <h2>Estimate Result</h2>
+            <div id="resultContent"></div>
+        </section>
+
+        <section class="orders-section">
+            <div class="section-header">
+                <h2>Recent Orders</h2>
+                <button onclick="fetchOrders()" class="refresh-btn">Refresh</button>
+            </div>
+            <div id="ordersTable"></div>
+        </section>
+    </div>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
